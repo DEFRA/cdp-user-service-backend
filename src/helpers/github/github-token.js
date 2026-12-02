@@ -3,13 +3,6 @@ import { defaultProvider } from '@aws-sdk/credential-provider-node'
 import { HttpRequest } from '@smithy/protocol-http'
 import { Sha256 } from '@aws-crypto/sha256-js'
 
-const signer = new SignatureV4({
-  credentials: defaultProvider(),
-  region: 'eu-west-2',
-  service: 'execute-api',
-  sha256: Sha256
-})
-
 export async function fetchGitHubToken({ host, logger }) {
   const body = JSON.stringify({})
 
@@ -24,6 +17,13 @@ export async function fetchGitHubToken({ host, logger }) {
       'Content-Length': Buffer.byteLength(body).toString()
     },
     body
+  })
+
+  const signer = new SignatureV4({
+    credentials: defaultProvider(),
+    region: 'eu-west-2',
+    service: 'execute-api',
+    sha256: Sha256
   })
 
   const signed = await signer.sign(request)
