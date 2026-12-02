@@ -338,6 +338,14 @@ const config = convict({
       default: 60,
       env: 'INACTIVE_USERS_THRESHOLD_DAYS'
     }
+  },
+  monoLambda: {
+    host: {
+      doc: 'API gateway host of monolambda',
+      format: String,
+      default: '',
+      env: 'MONOLAMBDA_HOST'
+    }
   }
 })
 

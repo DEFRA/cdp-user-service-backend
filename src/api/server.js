@@ -8,7 +8,7 @@ import { config } from '../config/config.js'
 import { failAction } from '../helpers/fail-action.js'
 import { mongoDb } from '../helpers/mongodb.js'
 import { msGraphPlugin } from '../helpers/ms-graph.js'
-import { octokitPlugin } from '../helpers/octokit.js'
+import { cdpOctokitPlugin, octokitPlugin } from '../helpers/octokit.js'
 import { pulse } from '../helpers/pulse.js'
 import { requestLogger } from '../helpers/logging/request-logger.js'
 import { router } from './router.js'
@@ -62,6 +62,7 @@ async function createServer(configOverrides = {}) {
     { plugin: mongoDb.plugin, options: config.get('mongo') },
     msGraphPlugin,
     octokitPlugin,
+    cdpOctokitPlugin,
     metrics,
     { plugin: metricsScheduler.plugin, options: config.get('metrics') },
     {

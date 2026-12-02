@@ -3,6 +3,8 @@ import { createAppAuth } from '@octokit/auth-app'
 import { paginateGraphQL } from '@octokit/plugin-paginate-graphql'
 
 import { config } from '../config/config.js'
+import { createCdpAuth } from './github/octokit-cdp-auth-stratergy.js'
+import { fetchGitHubToken } from './github/github-token.js'
 
 const octokitPlugin = {
   plugin: {
@@ -43,6 +45,42 @@ const octokitPlugin = {
       const OctokitExtra = Octokit.plugin(paginateGraphQL)
       const octokit = new OctokitExtra(cfg)
       server.decorate('request', 'octokit', octokit)
+    }
+  }
+}
+
+export const cdpOctokitPlugin = {
+  plugin: {
+    name: 'cdp-octokit',
+    version: '1.0.0',
+    register: (server) => {
+      server.logger.info('Setting up octokit with cdp auth')
+      const monoLambdaHost = config.get('monoLambda.host')
+      const commonConfig = {
+        authStrategy: createCdpAuth({
+          fetchToken: fetchGitHubToken,
+          monoLambdaHost,
+          logger: server.logger
+        })
+      }
+
+      const cfg = config.get('github.baseUrl')
+        ? {
+            ...commonConfig,
+            // Test Mode, for use with cdp-portal-stubs
+            baseUrl: config.get('github.baseUrl')
+          }
+        : commonConfig
+
+      if (config.get('github.baseUrl')) {
+        server.logger.info(
+          `Overriding GitHub base URL: ${config.get('github.baseUrl')}`
+        )
+      }
+
+      const OctokitExtra = Octokit.plugin(paginateGraphQL)
+      const octokit = new OctokitExtra(cfg)
+      server.decorate('request', 'cdpOctokit', octokit)
     }
   }
 }
