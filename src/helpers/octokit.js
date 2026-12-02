@@ -54,8 +54,14 @@ export const cdpOctokitPlugin = {
     name: 'cdp-octokit',
     version: '1.0.0',
     register: (server) => {
-      server.logger.info('Setting up octokit with cdp auth')
       const monoLambdaHost = config.get('monoLambda.host')
+
+      if (!monoLambdaHost) {
+        server.logger.info('MONOLAMBDA_HOST not set')
+        return
+      }
+
+      server.logger.info('Setting up octokit with cdp auth')
       const commonConfig = {
         authStrategy: createCdpAuth({
           fetchToken: fetchGitHubToken,
