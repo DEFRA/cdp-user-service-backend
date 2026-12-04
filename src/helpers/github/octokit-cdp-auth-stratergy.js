@@ -18,11 +18,15 @@ export function createCdpAuth({
 
     if (!inflightRefresh) {
       logger.info('Requesting new github token')
-      inflightRefresh = fetchToken({ host: monoLambdaHost, logger })
+      inflightRefresh = fetchToken(monoLambdaHost, logger)
         .then((response) => {
+          logger.info(
+            `Received token with keys ${JSON.stringify(Object.keys(response))}`
+          )
           cachedToken = response.token
           const newExpires = response.expires_at
           expiresAt = new Date(newExpires).getTime()
+          logger.info(`Token expires at ${newExpires}`)
           return cachedToken
         })
         .finally(() => {
