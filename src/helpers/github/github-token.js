@@ -40,10 +40,8 @@ export async function fetchGitHubToken({ host, logger }) {
     throw new Error(`Credentials API call failed: ${JSON.stringify(payload)}`)
   }
 
-  const body = payload.body
-
   logger.info(
-    `Token response: repositories: ${body.repositories} permissions: ${body.permissions}, expires_at: ${body.expires_at}`
+    `Token response: repositories: ${payload.body?.repositories} permissions: ${payload.body?.permissions}, expires_at: ${payload.body?.expires_at}`
   )
   return body
 }
