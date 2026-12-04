@@ -22,10 +22,7 @@ export function createCdpAuth({
         .then((response) => {
           cachedToken = response.token
           const newExpires = response.expires_at
-          expiresAt =
-            typeof newExpires === 'number'
-              ? newExpires
-              : new Date(newExpires).getTime()
+          expiresAt = new Date(newExpires).getTime()
           return cachedToken
         })
         .finally(() => {
