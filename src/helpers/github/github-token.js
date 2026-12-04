@@ -4,7 +4,7 @@ import { HttpRequest } from '@smithy/protocol-http'
 import { Sha256 } from '@aws-crypto/sha256-js'
 
 export async function fetchGitHubToken({ host, logger }) {
-  const body = JSON.stringify({})
+  const body = JSON.stringify({ repositories: [] })
 
   const request = new HttpRequest({
     method: 'POST',
@@ -28,20 +28,22 @@ export async function fetchGitHubToken({ host, logger }) {
 
   const signed = await signer.sign(request)
 
-  const response = await fetch(`https://${host}${request.path}`, {
+  const response = await fetch(`http://${host}${request.path}`, {
     method: signed.method,
     headers: signed.headers,
     body: signed.body
   })
 
-  const result = await response.json()
+  const payload = await response.json()
 
   if (response.status !== 200) {
-    throw new Error(`Credentials API call failed: ${JSON.stringify(result)}`)
+    throw new Error(`Credentials API call failed: ${JSON.stringify(payload)}`)
   }
 
+  const body = payload.body
+
   logger.info(
-    `Token response: repositories: ${result['repositories']} permissions: ${result['permissions']}, expires_at: ${result['expires_at']}`
+    `Token response: repositories: ${body.repositories} permissions: ${body.permissions}, expires_at: ${body.expires_at}`
   )
-  return result
+  return body
 }
