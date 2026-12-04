@@ -28,7 +28,7 @@ export async function fetchGitHubToken(host, logger) {
 
   const signed = await signer.sign(request)
 
-  const response = await fetch(`http://${host}${request.path}`, {
+  const response = await fetch(`https://${host}${request.path}`, {
     method: signed.method,
     headers: signed.headers,
     body: signed.body
