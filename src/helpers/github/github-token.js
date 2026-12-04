@@ -3,7 +3,7 @@ import { defaultProvider } from '@aws-sdk/credential-provider-node'
 import { HttpRequest } from '@smithy/protocol-http'
 import { Sha256 } from '@aws-crypto/sha256-js'
 
-export async function fetchGitHubToken({ host, logger }) {
+export async function fetchGitHubToken(host, logger) {
   const body = JSON.stringify({ repositories: [] })
 
   const request = new HttpRequest({

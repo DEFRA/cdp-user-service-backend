@@ -87,6 +87,7 @@ export const cdpOctokitPlugin = {
 
       const OctokitExtra = Octokit.plugin(paginateGraphQL)
       const octokit = new OctokitExtra(cfg)
+      server.logger.info(`Created cdp octokit client ${octokit}`)
       server.decorate('request', 'cdpOctokit', octokit)
     }
   }
