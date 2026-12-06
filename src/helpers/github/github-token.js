@@ -43,5 +43,5 @@ export async function fetchGitHubToken(host, logger) {
   logger.info(
     `Token response: repositories: ${payload.body?.repositories} permissions: ${payload.body?.permissions}, expires_at: ${payload.body?.expires_at}`
   )
-  return body
+  return payload.body
 }
