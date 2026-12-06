@@ -64,11 +64,12 @@ export const cdpOctokitPlugin = {
 
       server.logger.info('Setting up octokit with cdp auth')
       const commonConfig = {
-        authStrategy: createCdpAuth({
-          fetchToken: fetchGitHubToken,
-          monoLambdaHost,
-          logger: server.logger
-        })
+        authStrategy: () =>
+          createCdpAuth({
+            fetchToken: fetchGitHubToken,
+            monoLambdaHost,
+            logger: server.logger
+          })
       }
 
       const cfg = config.get('github.baseUrl')
