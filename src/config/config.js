@@ -203,6 +203,12 @@ const config = convict({
     env: 'GITHUB_APP_INSTALLATION_ID',
     default: '42703033'
   },
+  gitHubAuthStrategy: {
+    doc: 'Which auth strategy to use',
+    format: ['app', 'monolambda'],
+    env: 'GITHUB_AUTH_STRATEGY',
+    default: 'app'
+  },
   github: {
     baseUrl: {
       doc: 'Override the github base url for local testing',
@@ -340,11 +346,11 @@ const config = convict({
     }
   },
   monoLambda: {
-    host: {
-      doc: 'API gateway host of monolambda',
+    githubTokenUrl: {
+      doc: 'URL of monolambda gh token broker api',
       format: String,
-      default: '',
-      env: 'MONOLAMBDA_HOST'
+      default: 'http://localhost:3939/management/github/token',
+      env: 'MONOLAMBDA_GITHUB_TOKEN_URL'
     }
   }
 })
