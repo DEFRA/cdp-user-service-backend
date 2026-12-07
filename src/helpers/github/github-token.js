@@ -3,16 +3,16 @@ import { defaultProvider } from '@aws-sdk/credential-provider-node'
 import { HttpRequest } from '@smithy/protocol-http'
 import { Sha256 } from '@aws-crypto/sha256-js'
 
-export async function fetchGitHubToken(host, logger) {
+export async function fetchGitHubToken(monoLambdaUrl, logger) {
+  const url = URL.parse(monoLambdaUrl)
   const body = JSON.stringify({ repositories: [] })
-
   const request = new HttpRequest({
     method: 'POST',
-    protocol: 'https:',
-    hostname: host,
-    path: '/management/github/token',
+    protocol: url.protocol,
+    hostname: url.host,
+    path: url.pathname,
     headers: {
-      Host: host,
+      Host: url.host,
       'Content-Type': 'application/json',
       'Content-Length': Buffer.byteLength(body).toString()
     },
@@ -26,18 +26,18 @@ export async function fetchGitHubToken(host, logger) {
     sha256: Sha256
   })
 
-  const signed = await signer.sign(request)
+  const signedRequest = await signer.sign(request)
 
-  const response = await fetch(`https://${host}${request.path}`, {
-    method: signed.method,
-    headers: signed.headers,
-    body: signed.body
+  const response = await fetch(url, {
+    method: signedRequest.method,
+    headers: signedRequest.headers,
+    body: signedRequest.body
   })
 
   const payload = await response.json()
 
   if (response.status !== 200) {
-    throw new Error(`Credentials API call failed: ${JSON.stringify(payload)}`)
+    throw new Error(`Credentials API call failed: ${response.status}`)
   }
 
   logger.info(
