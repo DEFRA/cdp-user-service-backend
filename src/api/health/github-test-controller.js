@@ -6,12 +6,25 @@ import { config } from '#config/config.js'
 
 export const githubTestController = {
   handler: async (request, h) => {
+    request.logger.info(`[new gh auth] Start get team`)
     const teamLookup = await searchGitHubTeams(request.cdpOctokit, 'platform')
+    request.logger.info(`[new gh auth] End get team`)
+    request.logger.info(`[new gh auth] Start get user`)
     const userLookup = await searchGitHubUsers(
       request.cdpOctokit,
       'christopher'
     )
+    request.logger.info(`[new gh auth] End get user`)
 
+    request.logger.info(`[old gh auth] Start get team`)
+    const teamLookup = await searchGitHubTeams(request.cdpOctokit, 'platform')
+    request.logger.info(`[old gh auth] End get team`)
+    request.logger.info(`[old gh auth] Start get user`)
+    const userLookup = await searchGitHubUsers(
+      request.cdpOctokit,
+      'christopher'
+    )
+    request.logger.info(`[old gh auth] End get user`)
     return h.response({ teamLookup, userLookup }).code(statusCodes.ok)
   }
 }
