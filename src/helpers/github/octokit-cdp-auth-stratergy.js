@@ -1,6 +1,6 @@
-export function createCdpAuth({
+export function createOctokitCdpAuthStrategy({
   fetchToken,
-  monoLambdaHost,
+  monoLambdaUrl,
   logger,
   bufferMs = 5 * 60 * 1000
 }) {
@@ -18,7 +18,7 @@ export function createCdpAuth({
 
     if (!inflightRefresh) {
       logger.info('Requesting new github token')
-      inflightRefresh = fetchToken(monoLambdaHost, logger)
+      inflightRefresh = fetchToken(monoLambdaUrl, logger)
         .then((response) => {
           logger.info(
             `Received token with keys ${JSON.stringify(Object.keys(response))}`
