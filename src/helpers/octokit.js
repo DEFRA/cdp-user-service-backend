@@ -3,7 +3,7 @@ import { createAppAuth } from '@octokit/auth-app'
 import { paginateGraphQL } from '@octokit/plugin-paginate-graphql'
 
 import { config } from '../config/config.js'
-import { createOctokitCdpAuthStrategy } from './github/octokit-cdp-auth-stratergy.js'
+import { createOctokitCdpAuthStrategy } from './github/octokit-cdp-auth-strategy.js'
 import { fetchGitHubToken } from './github/github-token.js'
 
 export const octokitPlugin = {

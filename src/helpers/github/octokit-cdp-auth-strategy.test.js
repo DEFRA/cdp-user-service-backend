@@ -1,4 +1,4 @@
-import { createOctokitCdpAuthStrategy } from './octokit-cdp-auth-stratergy.js'
+import { createOctokitCdpAuthStrategy } from './octokit-cdp-auth-strategy.js'
 
 describe('octokit-cdp-auth-stratergy', () => {
   test('gets new token when one isnt cached', async () => {

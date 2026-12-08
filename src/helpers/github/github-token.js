@@ -1,4 +1,4 @@
-import { SignatureV4 } from '@aws-sdk/signature-v4'
+import { SignatureV4 } from '@smithy/signature-v4'
 import { defaultProvider } from '@aws-sdk/credential-provider-node'
 import { HttpRequest } from '@smithy/protocol-http'
 import { Sha256 } from '@aws-crypto/sha256-js'
@@ -34,11 +34,11 @@ export async function fetchGitHubToken(monoLambdaUrl, logger) {
     body: signedRequest.body
   })
 
-  const payload = await response.json()
-
   if (response.status !== 200) {
     throw new Error(`Credentials API call failed: ${response.status}`)
   }
+
+  const payload = await response.json()
 
   logger.info(
     `Token response: repositories: ${payload.body?.repositories} permissions: ${payload.body?.permissions}, expires_at: ${payload.body?.expires_at}`
