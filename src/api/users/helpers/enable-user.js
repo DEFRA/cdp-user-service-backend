@@ -9,7 +9,8 @@ async function enableUser(db, userId) {
         disabled: '',
         disabledAt: '',
         disabledBy: '',
-        disabledReason: ''
+        disabledReason: '',
+        notInAAD: ''
       },
       $set: {
         updatedAt: new UTCDate(),

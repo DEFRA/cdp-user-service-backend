@@ -60,6 +60,8 @@ function userWithTeamsAggregation() {
         disabledBy: 1,
         disabledReason: 1,
         relationships: 1,
+        notInGitHubOrg: 1,
+        notInAAD: 1,
         scopes: 1,
         teams: 1,
         userId: '$_id'
