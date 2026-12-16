@@ -70,6 +70,7 @@ const msGraphPlugin = {
       })
 
       server.decorate('request', 'msGraph', msGraph)
+      server.decorate('server', 'msGraph', msGraph)
     }
   }
 }

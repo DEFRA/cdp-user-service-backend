@@ -3,6 +3,8 @@ import { schedule } from 'node-cron'
 import { disableInactiveUsers } from '../../api/users/helpers/disable-inactive-users.js'
 import { acquireLock } from '../mongo-lock.js'
 import { recordAudit } from '../audit/record-audit.js'
+import { flagUsersWithoutAad } from '../../api/users/helpers/flag-users-without-aad.js'
+import { flagUsersWithoutGithubOrg } from '../../api/users/helpers/flag-users-without-github-org.js'
 
 export const inactiveUsersScheduler = {
   plugin: {
@@ -66,6 +68,18 @@ async function disableInactiveUsersTask(server, thresholdDays) {
           lastActive: staleUser.lastActive ?? null
         }
       })
+    }
+
+    try {
+      await flagUsersWithoutAad(server)
+    } catch (error) {
+      server.logger.error(error, 'Failed to validate AAD accounts')
+    }
+
+    try {
+      await flagUsersWithoutGithubOrg(server)
+    } catch (error) {
+      server.logger.error(error, 'Failed to validate github org membership')
     }
   } catch (error) {
     server.logger.error(error, 'Failed to disable inactive users')
