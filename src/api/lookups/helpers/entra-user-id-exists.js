@@ -1,4 +1,4 @@
-async function aadUserIdExists(msGraph, userId) {
+export async function EntraUserIdExists(msGraph, userId) {
   try {
     await msGraph.api(`/users/${userId}`).get()
     return true
@@ -9,5 +9,3 @@ async function aadUserIdExists(msGraph, userId) {
     throw error
   }
 }
-
-export { aadUserIdExists }

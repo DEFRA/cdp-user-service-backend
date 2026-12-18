@@ -3,7 +3,12 @@ import { UTCDate } from '@date-fns/utc'
 
 import { getUser } from './get-user.js'
 
-async function updateUser(db, userId, updateFields) {
+export async function updateUser(
+  db,
+  userId,
+  updateFields,
+  { updateUpdatedAt = true } = {}
+) {
   if (!isNull(updateFields)) {
     await db.collection('users').findOneAndUpdate(
       { _id: userId },
@@ -11,7 +16,7 @@ async function updateUser(db, userId, updateFields) {
         ...updateFields,
         $set: {
           ...updateFields?.$set,
-          updatedAt: new UTCDate()
+          ...(updateUpdatedAt && { updatedAt: new UTCDate() })
         }
       }
     )
@@ -19,5 +24,3 @@ async function updateUser(db, userId, updateFields) {
 
   return await getUser(db, userId)
 }
-
-export { updateUser }

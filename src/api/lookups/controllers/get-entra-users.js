@@ -1,9 +1,9 @@
 import Joi from 'joi'
 
-import { searchAadUsers } from '../helpers/search-aad-users.js'
+import { searchEntraUsers } from '../helpers/search-entra-users.js'
 import { statusCodes } from '@defra/cdp-validation-kit'
 
-const getAadUsersController = {
+const getEntraUsersController = {
   options: {
     validate: {
       query: Joi.object({
@@ -14,7 +14,7 @@ const getAadUsersController = {
   handler: async (request, h) => {
     try {
       const query = request.query.query
-      const users = await searchAadUsers(request.msGraph, query)
+      const users = await searchEntraUsers(request.msGraph, query)
       return h.response(users).code(statusCodes.ok)
     } catch (error) {
       request.logger.error(error, error.message)
@@ -23,4 +23,4 @@ const getAadUsersController = {
   }
 }
 
-export { getAadUsersController }
+export { getEntraUsersController }

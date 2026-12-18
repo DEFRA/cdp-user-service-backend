@@ -10,26 +10,26 @@ export const inactiveUsersScheduler = {
     version: '1.0.0',
     once: true,
     register: async function (server, options) {
+      const { logger, events } = server
       if (!options.enabled) {
-        server.logger.info('Inactive users scheduler disabled')
+        logger.info('Inactive users scheduler disabled')
         return
       }
 
-      server.logger.info(
+      logger.info(
         `Setting up inactive users cron scheduler: ${options.interval}`
       )
 
       const task = schedule(
         options.interval,
-        async () =>
-          await disableInactiveUsersTask(server, options.thresholdDays),
+        () => disableInactiveUsersTask(server, options.thresholdDays),
         {
           noOverlap: true
         }
       )
 
-      server.events.on('stop', async () => {
-        server.logger.info('Stopping inactive users scheduler')
+      events.on('stop', async () => {
+        logger.info('Stopping inactive users scheduler')
         task.stop()
       })
     }
@@ -37,18 +37,16 @@ export const inactiveUsersScheduler = {
 }
 
 async function disableInactiveUsersTask(server, thresholdDays) {
-  const lock = await acquireLock(
-    server.locker,
-    'disable-inactive-users',
-    server.logger
-  )
-
-  if (!lock) {
-    return
-  }
-
+  const { locker, logger, db } = server
+  let lock
   try {
-    const staleUsers = await disableInactiveUsers(server.db, thresholdDays)
+    lock = await acquireLock(locker, 'disable-inactive-users', logger)
+
+    if (!lock) {
+      return
+    }
+
+    const staleUsers = await disableInactiveUsers(db, thresholdDays)
 
     for (const staleUser of staleUsers) {
       await recordAudit({
@@ -68,8 +66,8 @@ async function disableInactiveUsersTask(server, thresholdDays) {
       })
     }
   } catch (error) {
-    server.logger.error(error, 'Failed to disable inactive users')
+    logger.error(error, 'Failed to disable inactive users')
   } finally {
-    lock.free()
+    lock?.free()
   }
 }
