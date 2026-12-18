@@ -25,7 +25,8 @@ export const teamWithUserAggregation = [
             disabled: 1,
             disabledAt: 1,
             disabledBy: 1,
-            disabledReason: 1
+            disabledReason: 1,
+            externalAccounts: 1
           }
         }
       ]

@@ -373,6 +373,26 @@ const config = convict({
       env: 'INACTIVE_USERS_THRESHOLD_DAYS'
     }
   },
+  inactiveUsersExternalAccounts: {
+    enabled: {
+      doc: 'Enable the inactive users external accounts scheduler',
+      format: Boolean,
+      default: true,
+      env: 'INACTIVE_USERS_EXTERNAL_ACCOUNTS_ENABLED'
+    },
+    interval: {
+      doc: 'Cron interval for checking inactive users external accounts',
+      format: String,
+      default: '0 * * * *',
+      env: 'INACTIVE_USERS_EXTERNAL_ACCOUNTS_INTERVAL'
+    },
+    recheckDays: {
+      doc: 'Number of days before rechecking an external account',
+      format: 'nat',
+      default: 1,
+      env: 'INACTIVE_USERS_EXTERNAL_ACCOUNTS_RECHECK_DAYS'
+    }
+  },
   monoLambda: {
     githubTokenUrl: {
       doc: 'URL of monolambda gh token broker api',

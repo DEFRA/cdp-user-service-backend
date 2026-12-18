@@ -1,6 +1,6 @@
 import { activePermissionFilter } from '../../../permissions/helpers/relationships/active-permission-filter.js'
 
-function userWithTeamsAggregation() {
+export function userWithTeamsAggregation() {
   const activeWindow = activePermissionFilter()
 
   return [
@@ -62,10 +62,9 @@ function userWithTeamsAggregation() {
         relationships: 1,
         scopes: 1,
         teams: 1,
+        externalAccounts: 1,
         userId: '$_id'
       }
     }
   ]
 }
-
-export { userWithTeamsAggregation }

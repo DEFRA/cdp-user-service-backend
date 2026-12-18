@@ -1,5 +1,5 @@
 import { getGitHubUsersController } from './controllers/get-github-users.js'
-import { getAadUsersController } from './controllers/get-aad-users.js'
+import { getEntraUsersController } from './controllers/get-entra-users.js'
 import { getGitHubTeamsController } from './controllers/get-github-teams.js'
 
 const lookups = {
@@ -10,7 +10,7 @@ const lookups = {
         {
           method: 'GET',
           path: '/aad-users',
-          ...getAadUsersController
+          ...getEntraUsersController
         },
         {
           method: 'GET',

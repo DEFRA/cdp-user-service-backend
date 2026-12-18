@@ -1,9 +1,9 @@
 import { vi } from 'vitest'
-import { aadUserIdExists } from './aad-user-id-exists.js'
+import { EntraUserIdExists } from './entra-user-id-exists.js'
 
 vi.mock('@microsoft/microsoft-graph-client')
 
-describe('#aad-user-exists', () => {
+describe('#entra-user-exists', () => {
   test('returns true if the msGraph call returns a value', async () => {
     const mockMsGraph = {
       api: vi.fn().mockReturnThis(),
@@ -12,7 +12,7 @@ describe('#aad-user-exists', () => {
     }
     mockMsGraph.get.mockReturnValue({ value: 'some value' })
 
-    expect(await aadUserIdExists(mockMsGraph, '1234')).toBe(true)
+    expect(await EntraUserIdExists(mockMsGraph, '1234')).toBe(true)
   })
 
   test('returns false if the msGraph throws a 404 error', async () => {
@@ -23,7 +23,7 @@ describe('#aad-user-exists', () => {
     }
     mockMsGraph.get.mockRejectedValue({ statusCode: 404 })
 
-    expect(await aadUserIdExists(mockMsGraph, '1234')).toBe(false)
+    expect(await EntraUserIdExists(mockMsGraph, '1234')).toBe(false)
   })
 
   test('throws an exception the msGraph throws a non-404 error', async () => {
@@ -36,7 +36,7 @@ describe('#aad-user-exists', () => {
     const non404Error = new Error('Some error')
     mockMsGraph.get.mockRejectedValue(non404Error)
 
-    await expect(aadUserIdExists(mockMsGraph, '1234')).rejects.toThrow(
+    await expect(EntraUserIdExists(mockMsGraph, '1234')).rejects.toThrow(
       non404Error
     )
   })

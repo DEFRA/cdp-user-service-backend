@@ -1,7 +1,7 @@
 import isNil from 'lodash/isNil.js'
 import { userWithTeamsAggregation } from './aggregations/user-with-teams.js'
 
-async function getUsers(db, query) {
+export async function getUsers(db, query) {
   const stages = []
 
   if (!isNil(query)) {
@@ -21,5 +21,3 @@ async function getUsers(db, query) {
 
   return await db.collection('users').aggregate(stages).toArray()
 }
-
-export { getUsers }
