@@ -2,10 +2,11 @@ import Boom from '@hapi/boom'
 import isNull from 'lodash/isNull.js'
 
 import { config } from '#config/config.js'
+import { UTCDate } from '@date-fns/utc'
 import { updateUserValidationSchema } from '../helpers/update-user-validation-schema.js'
 import { getUser } from '../helpers/get-user.js'
 import { buildUpdateFields } from '../../../helpers/build-update-fields.js'
-import { gitHubUserExists } from '../../lookups/helpers/github-user-exists.js'
+import { gitHubOrgMemberExists } from '../../lookups/helpers/git-hub-org-member-exists.js'
 import { updateUser } from '../helpers/update-user.js'
 import { requireLock } from '../../../helpers/mongo-lock.js'
 import { scopes, statusCodes } from '@defra/cdp-validation-kit'
@@ -23,9 +24,10 @@ const updateUserController = {
     }
   },
   handler: async (request, h) => {
-    const payload = request?.payload
+    const payload = request.payload
     const userId = request.params.userId
     const existingUser = await getUser(request.db, userId)
+
     if (isNull(existingUser)) {
       throw Boom.notFound('User not found')
     }
@@ -36,14 +38,26 @@ const updateUserController = {
       'github'
     ])
 
-    if (updateFields?.$set?.github) {
-      const gitHubExists = await gitHubUserExists(
-        request.octokit,
-        payload.github
-      )
-      if (!gitHubExists) {
-        throw Boom.badData('User does not exist in GitHub')
+    if (Object.hasOwn(updateFields?.$set ?? {}, 'github')) {
+      const username = updateFields.$set.github
+      const orgMember = await gitHubOrgMemberExists(request.octokit, username)
+
+      if (!orgMember) {
+        throw Boom.badData('User is not a member of the GitHub organisation')
       }
+
+      const now = new UTCDate()
+
+      Object.assign(updateFields.$set, {
+        'externalAccounts.github.username': username,
+        'externalAccounts.github.orgMember': true,
+        'externalAccounts.github.checkedAt': now
+      })
+    }
+
+    // GitHub username removed
+    if (Object.hasOwn(updateFields?.$unset ?? {}, 'github')) {
+      updateFields.$unset['externalAccounts.github'] = ''
     }
 
     const lock = await requireLock(request.locker, 'users')

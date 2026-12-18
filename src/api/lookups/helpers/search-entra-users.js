@@ -1,4 +1,4 @@
-async function searchAadUsers(msGraph, query) {
+async function searchEntraUsers(msGraph, query) {
   const users = await msGraph
     .api(`/users`)
     .headers({ ConsistencyLevel: 'eventual' })
@@ -18,4 +18,4 @@ async function searchAadUsers(msGraph, query) {
   }))
 }
 
-export { searchAadUsers }
+export { searchEntraUsers }

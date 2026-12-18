@@ -180,7 +180,7 @@ describe('DELETE:/users/{userId}', () => {
     })
   })
 
-  describe('When DB and AAD are out of sync', () => {
+  describe('When DB and Entra are out of sync', () => {
     let deleteUserResponse
 
     beforeEach(async () => {
@@ -198,7 +198,7 @@ describe('DELETE:/users/{userId}', () => {
       await deleteManyTestHelper([collections.user, collections.team])
     })
 
-    test('Should not call AAD to remove user from a group', () => {
+    test('Should not call Entra to remove user from a group', () => {
       expect(mockMsGraph.delete).not.toHaveBeenCalled()
     })
 

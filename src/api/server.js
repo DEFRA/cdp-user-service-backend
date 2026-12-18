@@ -18,6 +18,7 @@ import { metrics } from '@defra/cdp-metrics'
 import { metricsScheduler } from '../helpers/metrics/metrics-scheduler.js'
 import { inactiveUsersScheduler } from '../helpers/inactive-users/inactive-users-scheduler.js'
 import { githubOrgMembersPlugin } from '../helpers/github-org-members.js'
+import { inactiveUsersExternalAccountsScheduler } from '../helpers/inactive-users/inactive-users-external-accounts-scheduler.js'
 
 async function createServer(configOverrides = {}) {
   config.load(configOverrides)
@@ -75,6 +76,13 @@ async function createServer(configOverrides = {}) {
     {
       plugin: inactiveUsersScheduler.plugin,
       options: config.get('inactiveUsers')
+    },
+    {
+      plugin: inactiveUsersExternalAccountsScheduler.plugin,
+      options: {
+        ...config.get('inactiveUsersExternalAccounts'),
+        thresholdDays: config.get('inactiveUsers.thresholdDays')
+      }
     },
     router
   ])

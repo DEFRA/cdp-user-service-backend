@@ -68,7 +68,7 @@ const msGraphPlugin = {
         authProvider,
         baseUrl: azureClientBaseUrl
       })
-
+      server.decorate('server', 'msGraph', msGraph)
       server.decorate('request', 'msGraph', msGraph)
     }
   }

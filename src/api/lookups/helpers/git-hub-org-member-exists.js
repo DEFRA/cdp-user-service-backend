@@ -1,6 +1,6 @@
 import { config } from '#config/config.js'
 
-async function gitHubUserExists(octokit, github) {
+export async function gitHubOrgMemberExists(octokit, github) {
   const org = config.get('github.org')
   const userExistsInOrgQuery = `
   query userExistsInOrg($user: String!, $orgName: String!) {
@@ -29,5 +29,3 @@ async function gitHubUserExists(octokit, github) {
     throw error
   }
 }
-
-export { gitHubUserExists }

@@ -172,7 +172,7 @@ describe('DELETE:/teams/{teamId}', () => {
     })
   })
 
-  describe('When DB and AAD are out of sync', () => {
+  describe('When DB and Entra are out of sync', () => {
     let deleteTeamResponse
 
     beforeEach(async () => {
