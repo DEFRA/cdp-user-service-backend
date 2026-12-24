@@ -62,7 +62,7 @@
     "mongo-locks": "3.2.0",
     "mongodb": "7.9.1",
     "node-cron": "4.6.0",
-    "npm": "11.21.3",
+    "npm": "12.2.3",
     "pino": "10.1.0"
   },
   "overrides": {
