@@ -11,6 +11,7 @@ Core delivery platform User Service Backend.
 - [Local development](#local-development)
   - [Setup](#setup)
   - [Development](#development)
+    - [Testing](#testing)
     - [Updating dependencies](#updating-dependencies)
   - [Production](#production)
   - [Npm scripts](#npm-scripts)
@@ -54,6 +55,18 @@ To run the application in `development` mode run:
 ```bash
 $ npm run dev
 ```
+
+#### Testing
+
+To test the application run:
+
+```bash
+$ npm test
+```
+
+Tests need Docker: [Testcontainers](https://node.testcontainers.org/modules/mongodb/) starts one MongoDB container per
+test run, and each test file gets its own database. The MongoDB version used in tests lives in `.vite/mongo/Dockerfile`,
+so Dependabot can keep it up to date there.
 
 #### Updating dependencies
 
