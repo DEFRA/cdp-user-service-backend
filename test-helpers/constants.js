@@ -1,4 +1,3 @@
-const testDbName = 'test'
 const collections = {
   user: 'users',
   team: 'teams',
@@ -6,4 +5,4 @@ const collections = {
   relationship: 'relationships'
 }
 
-export { testDbName, collections }
+export { collections }

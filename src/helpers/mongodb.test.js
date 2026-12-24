@@ -1,6 +1,7 @@
 import { Db, MongoClient } from 'mongodb'
 import { LockManager } from 'mongo-locks'
 
+import { config } from '#config/config.js'
 import { createServer } from '../api/server.js'
 import { mockWellKnown } from '../../test-helpers/mock-well-known.js'
 
@@ -22,11 +23,11 @@ describe('#mongoDb', () => {
     })
 
     test('MongoDb should have expected database name', () => {
-      expect(server.db.databaseName).toBe('cdp-user-service-backend')
+      expect(server.db.databaseName).toBe(config.get('mongo.databaseName'))
     })
 
     test('MongoDb should have expected namespace', () => {
-      expect(server.db.namespace).toBe('cdp-user-service-backend')
+      expect(server.db.namespace).toBe(config.get('mongo.databaseName'))
     })
   })
 
