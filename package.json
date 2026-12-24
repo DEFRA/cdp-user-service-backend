@@ -31,9 +31,9 @@
   "license": "OGL-UK-3.0",
   "dependencies": {
     "@aws-crypto/sha256-js": "5.2.0",
-    "@aws-sdk/client-cognito-identity": "3.1163.0",
-    "@aws-sdk/credential-provider-node": "3.972.99",
-    "@aws-sdk/credential-providers": "3.1163.0",
+    "@aws-sdk/client-cognito-identity": "3.1192.0",
+    "@aws-sdk/credential-provider-node": "3.973.1",
+    "@aws-sdk/credential-providers": "3.1192.0",
     "@smithy/signature-v4": "5.7.5",
     "@azure/identity": "4.14.1",
     "@date-fns/utc": "2.1.1",
